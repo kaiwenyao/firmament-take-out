@@ -173,8 +173,8 @@ The project uses **Jenkins** for continuous integration and deployment — autom
 |---|---|
 | `docker-username` | Docker Hub username |
 | `docker-hub-credentials` | Docker Hub username + password |
-| `server-host` | Production server address |
-| `server-ssh-key` | Server SSH private key |
+| `hz-host` | Production server address |
+| `hz-ssh-key` | Server SSH private key |
 | `application-prod-env` | Production environment config file |
 
 ### 📄 Jenkinsfile
@@ -185,7 +185,7 @@ The `Jenkinsfile` at the repository root defines the full pipeline using declara
 
 | Layer | Technology |
 |---|---|
-| Build environment | Jenkins + Kubernetes dynamic pods (`maven` + `docker` containers) |
+| Build environment | Jenkins node labelled `docker-builder`; Maven runs in a container via `docker run` |
 | Image registry | Docker Hub |
 | Runtime | Production server (Docker container) |
 | Networking | Docker network `firmament_app-network` |

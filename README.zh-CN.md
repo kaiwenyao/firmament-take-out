@@ -224,8 +224,8 @@ Jenkins Pipeline 包含以下阶段：
 |---|---|
 | `docker-username` | Docker Hub 用户名 |
 | `docker-hub-credentials` | Docker Hub 用户名和密码 |
-| `server-host` | 生产服务器地址 |
-| `server-ssh-key` | 服务器 SSH 私钥 |
+| `hz-host` | 生产服务器地址 |
+| `hz-ssh-key` | 服务器 SSH 私钥 |
 | `application-prod-env` | 生产环境配置文件 |
 
 ### 📄 Jenkinsfile
@@ -241,7 +241,7 @@ Jenkins Pipeline 包含以下阶段：
 
 | 层级 | 技术 |
 |---|---|
-| 构建环境 | Jenkins + Kubernetes 动态 Pod（`maven` 容器 + `docker` 容器） |
+| 构建环境 | 标签为 `docker-builder` 的 Jenkins 节点，Maven 通过 `docker run` 在容器中运行 |
 | 镜像仓库 | Docker Hub |
 | 运行环境 | 生产服务器（Docker 容器） |
 | 网络 | 使用 Docker 网络 `firmament_app-network` |
